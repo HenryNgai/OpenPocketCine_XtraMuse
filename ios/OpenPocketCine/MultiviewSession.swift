@@ -676,6 +676,7 @@ extension MultiviewSession: MultiviewHost {
     func scan(_ found: @escaping @MainActor (DjiAppleSighting) -> Void) async {
         for await camera in ble.scan() {
             guard !Task.isCancelled else { return }
+            guard acceptsCameraProfile(camera) else { continue }
             found(camera)
         }
     }

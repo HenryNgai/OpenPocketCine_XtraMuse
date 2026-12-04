@@ -111,6 +111,7 @@ targets:
         # Same App ID as Android and the App Store Connect record. Enable Hotspot
         # Configuration on this identifier in the Developer portal.
         PRODUCT_BUNDLE_IDENTIFIER: com.opencapture.openpocketcine
+        CAMERA_PROFILE: dji
         PRODUCT_NAME: OpenPocketCine
         TARGETED_DEVICE_FAMILY: "1,2"
         # Do not put XML comments in the entitlements plist. ProcessProductPackaging

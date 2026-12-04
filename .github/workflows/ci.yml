@@ -331,6 +331,17 @@ jobs:
           xcodebuild -project ios/OpenPocketCine.xcodeproj -scheme OpenPocketCineWatch \
             -destination 'generic/platform=watchOS Simulator' -derivedDataPath ~/ci-dd \
             -skipMacroValidation -skipPackagePluginValidation COMPILATION_CACHE_ENABLE_CACHING=YES CODE_SIGNING_ALLOWED=NO build
+      - name: Build Xtra Muse (iOS Simulator)
+        run: |
+          set -euo pipefail
+          xcodebuild -project ios/OpenPocketCine.xcodeproj -scheme OpenPocketCine \
+            -destination 'generic/platform=iOS Simulator' -configuration Debug \
+            -derivedDataPath "$RUNNER_TEMP/ios-xtra-muse" \
+            -skipMacroValidation -skipPackagePluginValidation COMPILATION_CACHE_ENABLE_CACHING=YES \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO CAMERA_PROFILE=xtraMuse build
+          /usr/libexec/PlistBuddy -c 'Print :CameraProfile' \
+            "$RUNNER_TEMP/ios-xtra-muse/Build/Products/Debug-iphonesimulator/OpenPocketCine.app/Info.plist" \
+            | grep -Fx xtraMuse
       # Per-suite timing for the package tests and the iOS unit tests (and the nightly storage
       # oracle), in the job summary and the log.
       # Reporting never decides the verdict; the meta job tests the script.
@@ -471,6 +482,12 @@ jobs:
           set -euo pipefail
           read -ra tasks <<< "$TASKS"
           ./gradlew --init-script ../../scripts/ci-gradle-task-timing.gradle "${tasks[@]}"
+      - name: Build Xtra Muse APK
+        if: ${{ matrix.part == 'debug build and lint' }}
+        working-directory: Apps/Android
+        env:
+          SWIFT_ANDROID_SDK_ID: swift-6.3.3-RELEASE_android
+        run: ./gradlew :app:assembleDebug -PcameraProfile=xtraMuse
       # Per-task times and, for the JVM tests, per-suite times (this app and the OpenCine monitor-ui
       # module) in the job summary and the log.
       # Reporting never decides the verdict; the meta job tests the script.

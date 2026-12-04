@@ -22,6 +22,9 @@ val stageLegalResources = tasks.register<Copy>("stageLegalResources") {
 }
 val stageSwiftCoreScript = repositoryRoot.resolve("scripts/android-stage-swift-core.sh")
 
+val cameraProfile = providers.gradleProperty("cameraProfile").orElse("dji").get()
+require(cameraProfile in setOf("dji", "xtraMuse")) { "cameraProfile must be dji or xtraMuse" }
+
 val resolvedVersionCode: Int =
     (findProperty("versionCode") ?: property("openpocketcine.versionCode")).toString().toInt()
 val resolvedVersionName: String = property("openpocketcine.versionName").toString()
@@ -42,6 +45,7 @@ android {
         // Exclude before execution: UTP can report a runtime assumption as failure.
         testInstrumentationRunnerArguments["notClass"] =
             "com.opencapture.openpocketcine.FeedStressTest"
+        buildConfigField("boolean", "XTRA_MUSE_BUILD", (cameraProfile == "xtraMuse").toString())
         buildConfigField("String", "SOURCE_REVISION", "\"unknown\"")
 
         ndk {

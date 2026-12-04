@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>CameraProfile</key>
+    <string>$(CAMERA_PROFILE)</string>
     <key>SentryDSN</key>
     <string>$(SENTRY_DSN)</string>
 	<key>FrameioClientID</key>
@@ -29,12 +31,20 @@
 	<true/>
 	<key>OSLogPreferences</key>
 	<dict>
+    <key>CameraProfile</key>
+    <string>$(CAMERA_PROFILE)</string>
 		<key>com.opencapture.openpocketcine</key>
 		<dict>
+    <key>CameraProfile</key>
+    <string>$(CAMERA_PROFILE)</string>
 			<key>DEFAULT-OPTIONS</key>
 			<dict>
+    <key>CameraProfile</key>
+    <string>$(CAMERA_PROFILE)</string>
 				<key>Level</key>
 				<dict>
+    <key>CameraProfile</key>
+    <string>$(CAMERA_PROFILE)</string>
 					<key>Enable</key>
 					<string>Info</string>
 					<key>Persist</key>
@@ -61,12 +71,16 @@
 	<true/>
 	<key>UILaunchScreen</key>
 	<dict>
+    <key>CameraProfile</key>
+    <string>$(CAMERA_PROFILE)</string>
 		<key>UIColorName</key>
 		<string>LaunchBackground</string>
 	</dict>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
+    <key>CameraProfile</key>
+    <string>$(CAMERA_PROFILE)</string>
 			<key>CFBundleURLName</key>
 			<string>com.opencapture.openpocketcine.frameio-oauth</string>
 			<key>CFBundleURLSchemes</key>

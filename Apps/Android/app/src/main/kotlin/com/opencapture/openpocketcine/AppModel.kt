@@ -139,7 +139,9 @@ class AppModel(
      * the session, with its Wi-Fi passwords in the Multiview store; forget drops the camera's saved
      * Wi-Fi (D1). Nearby cards read in this app's words; Add setup is the station wizard.
      */
-    private val port: DjiConnectPort = connectPort(session)
+    private val port: DjiConnectPort = connectPort(session).let {
+        if (BuildConfig.XTRA_MUSE_BUILD) MuseConnectPort(it, scope) else it
+    }
     val integration = DjiIntegration(
         port,
         loadNetwork = networkStore::load,

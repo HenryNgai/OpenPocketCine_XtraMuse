@@ -696,6 +696,7 @@ final class CameraSession {
             for await camera in ble.scan() {
                 if Task.isCancelled { break }
                 let seen = camera.enriched(from: saved(camera.id))
+                guard acceptsCameraProfile(seen) else { continue }
                 if let idx = found.firstIndex(where: { $0.id == seen.id }) {
                     if FoundCameraIdentity.shouldReplace(
                         existingName: found[idx].name, existingModelId: found[idx].modelId,
@@ -759,7 +760,7 @@ final class CameraSession {
     private func prepareConnectionNative(_ camera: DjiAppleSighting, preserveMonitor: Bool,
         recoveryAttempt: DjiAppleRecoveryEpisode.Attempt? = nil) -> DJIConnectionRoute? {
         let isCurrent = { recoveryAttempt?.isCurrent ?? true }
-        guard isCurrent(), !isMultiviewBorrowed else { return nil }
+        guard isCurrent(), !isMultiviewBorrowed, acceptsCameraProfile(camera) else { return nil }
         if !preserveMonitor {
             controlBinding.beginConnection()
             guard isCurrent() else { return nil }
@@ -4323,6 +4324,7 @@ final class CameraSession {
                     let task = Task { @MainActor in
                         for await camera in cameras {
                             guard !Task.isCancelled else { break }
+                            guard acceptsCameraProfile(camera.enriched(from: self.saved(camera.id))) else { continue }
                             continuation.yield(self.recoverySighting(camera))
                         }
                         continuation.finish()

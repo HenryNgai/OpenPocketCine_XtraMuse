@@ -1051,7 +1051,11 @@ private class BleScanner(private val ble: BleLink) : NearbyCameraScanner<FoundCa
 
     override suspend fun scan(found: (FoundCamera) -> Unit) {
         ble.startScan()
-        ble.found.collect { list -> for (camera in list) found(camera) }
+        ble.found.collect { list ->
+            for (camera in list.filter { com.opencapture.openpocketcine.acceptsCameraProfile(it) }) {
+                found(camera)
+            }
+        }
     }
 
     override fun stop() = ble.stopScan()
